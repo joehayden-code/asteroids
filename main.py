@@ -17,11 +17,15 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        player1.draw(screen)
+        game_clock.tick(60)
+        dt = game_clock.get_time() / 1000
+        player1.update(dt)
         screen.fill("black")
         player1.draw(screen)
         pygame.display.flip()
-        game_clock.tick(60)
-        dt = game_clock.get_time() / 1000
+
+
 
 if __name__ == "__main__":
     main()
